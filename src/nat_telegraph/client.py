@@ -121,6 +121,7 @@ class TelegraphClient:
     timeout_s: float = 90.0
     related_miners: tuple[str, ...] = ()
     spent_usd: float = field(default=0.0, init=False)
+    unusable_miners: dict[tuple[str, str], str] = field(default_factory=dict, init=False)
 
     @classmethod
     def from_env(cls, **kw: Any) -> "TelegraphClient":
@@ -184,3 +185,41 @@ class TelegraphClient:
             with open(self.receipts_path, "a", encoding="utf-8") as f:
                 f.write(json.dumps(answer, sort_keys=True) + "\n")
         return answer
+
+    def ask_reliable(
+        self,
+        intent: str,
+        query: str | None = None,
+        params: dict[str, Any] | None = None,
+        fallback_miners: tuple[str, ...] | list[str] = (),
+    ) -> dict[str, Any]:
+        """Ask the router first; if the answer is unusable, rebuy from fallback_miners.
+
+        Tracks (intent, miner_id) pairs that returned unusable answers in this session
+        so subsequent calls skip known-unusable fallback providers.
+        """
+        primary = self.ask(intent, query=query, params=params)
+        if primary.get("usable"):
+            return primary
+
+        primary_id = str(primary.get("miner_id") or "")
+        if primary_id:
+            self.unusable_miners[(intent, primary_id)] = str(primary.get("problem") or "unusable")
+
+        attempts = [primary]
+        for candidate in fallback_miners:
+            cid = str(candidate).strip()
+            if not cid or cid == primary_id or (intent, cid) in self.unusable_miners:
+                continue
+            ans = self.ask(intent, query=query, params=params, miner_id=cid)
+            attempts.append(ans)
+            if ans.get("usable"):
+                ans["rebought_from"] = {
+                    "miner_id": primary_id or None,
+                    "problem": primary.get("problem"),
+                    "receipt_hash": (primary.get("receipt") or {}).get("receipt_hash"),
+                }
+                return ans
+            self.unusable_miners[(intent, cid)] = str(ans.get("problem") or "unusable")
+
+        return attempts[-1]
