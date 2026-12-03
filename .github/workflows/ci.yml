@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-validate:
+    name: Pytest & Config Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest pyyaml
+
+      - name: Run unit tests
+        env:
+          PYTHONPATH: src
+        run: python -m pytest tests -v
+
+      - name: Validate NAT YAML configs
+        run: |
+          python -c "
+          import glob, sys, yaml
+          for path in sorted(glob.glob('configs/*.yml')):
+              data = yaml.safe_load(open(path, encoding='utf-8'))
+              for key in ('functions', 'llms', 'workflow'):
+                  assert key in data, f'{path} missing {key}'
+              print(f'OK: {path}')
+          "
+
+      - name: Validate JSON workloads and configs
+        run: |
+          python -c "
+          import glob, json
+          for pattern in ('workloads/*.json', 'sla/*.json', 'continuity/*.json'):
+              for path in sorted(glob.glob(pattern)):
+                  json.load(open(path, encoding='utf-8'))
+                  print(f'OK: {path}')
+          "
