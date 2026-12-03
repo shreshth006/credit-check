@@ -1,0 +1,353 @@
+{
+  "run_at": "2026-12-02T17:38:19.092799+00:00",
+  "cycles": 1,
+  "spent_usd": 0.13,
+  "confirmed_incidents": [
+    {
+      "type": "confirmed_failure",
+      "retailer": "TLS Expiry Canary (BadSSL)",
+      "domain": "expired.badssl.com",
+      "check": "tls",
+      "intent": "SSL_VERIFICATION_CERT",
+      "primary_provider": "6278",
+      "primary_receipt": "0xf568926bdeb09f0fbb8168f0fc956c256686427b5862d9120f65c6d8760b93aa",
+      "second_provider": "6255",
+      "second_receipt": "0xcef463ee0ab80b934662c52616bb01129a256ad528a0f54e490cd1095182a40b",
+      "detected_at": "2026-12-02T17:38:13.865527+00:00"
+    }
+  ],
+  "false_alarms_caught": [],
+  "expiring_certificates": [],
+  "cycle_logs": [
+    {
+      "cycle": 1,
+      "started_at": "2026-12-02T17:37:31.999015+00:00",
+      "finished_at": "2026-12-02T17:38:19.092799+00:00",
+      "endpoints": [
+        {
+          "retailer": "Walmart",
+          "domain": "www.walmart.com",
+          "url": "https://www.walmart.com",
+          "probes": [
+            {
+              "kind": "uptime",
+              "domain": "www.walmart.com",
+              "intent": "SERVER_UPTIME_MONITOR",
+              "asked": "6255",
+              "served_by": null,
+              "served_by_name": null,
+              "related_party": false,
+              "usable": false,
+              "problem": "no_compatible_miner",
+              "down": null,
+              "days_remaining": null,
+              "result": null,
+              "receipt_hash": null,
+              "cost_usd": null,
+              "latency_ms": 992,
+              "rebought_from": {
+                "served_by": "6274",
+                "receipt_hash": "0x155992da5f1427fed1ab6f911ffe048e7a95f461911eb413d10a6c59fab09b3f",
+                "problem": "the answer carried no fields"
+              },
+              "verdict": "unusable"
+            },
+            {
+              "kind": "api_health",
+              "domain": "www.walmart.com",
+              "intent": "API_HEALTH_CHECK",
+              "asked": "6255",
+              "served_by": null,
+              "served_by_name": null,
+              "related_party": false,
+              "usable": false,
+              "problem": "no_compatible_miner",
+              "down": null,
+              "days_remaining": null,
+              "result": null,
+              "receipt_hash": null,
+              "cost_usd": null,
+              "latency_ms": 1009,
+              "rebought_from": {
+                "served_by": "6274",
+                "receipt_hash": "0xa70d67789b4ddd597b8f8c538e0f40aafebf26b6173b1d5ca8e5b5a1645df094",
+                "problem": "the answer carried no fields"
+              },
+              "verdict": "unusable"
+            },
+            {
+              "kind": "tls",
+              "domain": "www.walmart.com",
+              "intent": "SSL_VERIFICATION_CERT",
+              "asked": "router",
+              "served_by": "6278",
+              "served_by_name": "NetWire SSL Verification (alias)",
+              "related_party": false,
+              "usable": true,
+              "problem": null,
+              "down": false,
+              "days_remaining": null,
+              "result": {
+                "certificate_valid": true
+              },
+              "receipt_hash": "0x70d364c6f2cfb6b7de81c1139e8a70e7d4af49ddd349745300f80c56affa1848",
+              "cost_usd": 0.01,
+              "latency_ms": 4466,
+              "verdict": "healthy"
+            },
+            {
+              "kind": "dns",
+              "domain": "www.walmart.com",
+              "intent": "DNS_RECORD_LOOKUP",
+              "asked": "router",
+              "served_by": "6274",
+              "served_by_name": "Telegraph general model",
+              "related_party": false,
+              "usable": true,
+              "problem": null,
+              "down": false,
+              "days_remaining": null,
+              "result": {
+                "has_record": true
+              },
+              "receipt_hash": "0x4480d6e0aafd5c0b5596a1e2efc00a69263c3b80ce8185dbab67fb9c8594f8c3",
+              "cost_usd": 0,
+              "latency_ms": 2112,
+              "verdict": "healthy"
+            }
+          ],
+          "incidents": [],
+          "false_alarms": [],
+          "expiring_certs": []
+        },
+        {
+          "retailer": "CVS",
+          "domain": "www.cvs.com",
+          "url": "https://www.cvs.com",
+          "probes": [
+            {
+              "kind": "uptime",
+              "domain": "www.cvs.com",
+              "intent": "SERVER_UPTIME_MONITOR",
+              "asked": "6255",
+              "served_by": null,
+              "served_by_name": null,
+              "related_party": false,
+              "usable": false,
+              "problem": "no_compatible_miner",
+              "down": null,
+              "days_remaining": null,
+              "result": null,
+              "receipt_hash": null,
+              "cost_usd": null,
+              "latency_ms": 533,
+              "rebought_from": {
+                "served_by": "6274",
+                "receipt_hash": "0xfc4cf90ebb1bddaa5576569f1f8bbb1fc649fbc1ba5db0b90aca6e3a0d7b5a5d",
+                "problem": "the answer carried no fields"
+              },
+              "verdict": "unusable"
+            },
+            {
+              "kind": "api_health",
+              "domain": "www.cvs.com",
+              "intent": "API_HEALTH_CHECK",
+              "asked": "6255",
+              "served_by": null,
+              "served_by_name": null,
+              "related_party": false,
+              "usable": false,
+              "problem": "no_compatible_miner",
+              "down": null,
+              "days_remaining": null,
+              "result": null,
+              "receipt_hash": null,
+              "cost_usd": null,
+              "latency_ms": 659,
+              "rebought_from": {
+                "served_by": "6274",
+                "receipt_hash": "0x9710273d56bd953fc23e3e14afc1adf5117b101bfafc5dfbf92c229d05b42986",
+                "problem": "the answer carried no fields"
+              },
+              "verdict": "unusable"
+            },
+            {
+              "kind": "tls",
+              "domain": "www.cvs.com",
+              "intent": "SSL_VERIFICATION_CERT",
+              "asked": "router",
+              "served_by": "6278",
+              "served_by_name": "NetWire SSL Verification (alias)",
+              "related_party": false,
+              "usable": true,
+              "problem": null,
+              "down": false,
+              "days_remaining": null,
+              "result": {
+                "certificate_valid": true
+              },
+              "receipt_hash": "0x7399948326c98e4f24cccfed25f9f3ba147b95c4f8ba502f36f7659777d83bfe",
+              "cost_usd": 0.01,
+              "latency_ms": 4297,
+              "verdict": "healthy"
+            },
+            {
+              "kind": "dns",
+              "domain": "www.cvs.com",
+              "intent": "DNS_RECORD_LOOKUP",
+              "asked": "router",
+              "served_by": "6274",
+              "served_by_name": "Telegraph general model",
+              "related_party": false,
+              "usable": true,
+              "problem": null,
+              "down": false,
+              "days_remaining": null,
+              "result": {
+                "has_record": true
+              },
+              "receipt_hash": "0xa82606f724e173d738dff27b5698188883f06e3423b4c7b958d993f76fcf29d0",
+              "cost_usd": 0,
+              "latency_ms": 4904,
+              "verdict": "healthy"
+            }
+          ],
+          "incidents": [],
+          "false_alarms": [],
+          "expiring_certs": []
+        },
+        {
+          "retailer": "TLS Expiry Canary (BadSSL)",
+          "domain": "expired.badssl.com",
+          "url": "https://expired.badssl.com",
+          "probes": [
+            {
+              "kind": "uptime",
+              "domain": "expired.badssl.com",
+              "intent": "SERVER_UPTIME_MONITOR",
+              "asked": "6255",
+              "served_by": null,
+              "served_by_name": null,
+              "related_party": false,
+              "usable": false,
+              "problem": "no_compatible_miner",
+              "down": null,
+              "days_remaining": null,
+              "result": null,
+              "receipt_hash": null,
+              "cost_usd": null,
+              "latency_ms": 737,
+              "rebought_from": {
+                "served_by": "6274",
+                "receipt_hash": "0xf6c43f580c672266046b340f067b7362d8ef465a72dda36cc629833393e91c85",
+                "problem": "the answer carried no fields"
+              },
+              "verdict": "unusable"
+            },
+            {
+              "kind": "api_health",
+              "domain": "expired.badssl.com",
+              "intent": "API_HEALTH_CHECK",
+              "asked": "6255",
+              "served_by": null,
+              "served_by_name": null,
+              "related_party": false,
+              "usable": false,
+              "problem": "no_compatible_miner",
+              "down": null,
+              "days_remaining": null,
+              "result": null,
+              "receipt_hash": null,
+              "cost_usd": null,
+              "latency_ms": 982,
+              "rebought_from": {
+                "served_by": "6274",
+                "receipt_hash": "0xc7b054f239bad81dfb493ad4623fab948f88705d7b279effb65f5fbeff3ce7fd",
+                "problem": "the answer carried no fields"
+              },
+              "verdict": "unusable"
+            },
+            {
+              "kind": "tls",
+              "domain": "expired.badssl.com",
+              "intent": "SSL_VERIFICATION_CERT",
+              "asked": "router",
+              "served_by": "6278",
+              "served_by_name": "NetWire SSL Verification (alias)",
+              "related_party": false,
+              "usable": true,
+              "problem": null,
+              "down": true,
+              "days_remaining": null,
+              "result": {
+                "certificate_valid": false
+              },
+              "receipt_hash": "0xf568926bdeb09f0fbb8168f0fc956c256686427b5862d9120f65c6d8760b93aa",
+              "cost_usd": 0.01,
+              "latency_ms": 4227,
+              "second_opinion": {
+                "kind": "tls",
+                "domain": "expired.badssl.com",
+                "intent": "SSL_VERIFICATION_CERT",
+                "asked": "6255",
+                "served_by": "6255",
+                "served_by_name": "PREFLIGHT Infrastructure Signals",
+                "related_party": true,
+                "usable": true,
+                "problem": null,
+                "down": true,
+                "days_remaining": null,
+                "result": {
+                  "certificate_valid": false
+                },
+                "receipt_hash": "0xcef463ee0ab80b934662c52616bb01129a256ad528a0f54e490cd1095182a40b",
+                "cost_usd": 0.01,
+                "latency_ms": 2622
+              },
+              "verdict": "confirmed_failure"
+            },
+            {
+              "kind": "dns",
+              "domain": "expired.badssl.com",
+              "intent": "DNS_RECORD_LOOKUP",
+              "asked": "6255",
+              "served_by": null,
+              "served_by_name": null,
+              "related_party": false,
+              "usable": false,
+              "problem": "no_compatible_miner",
+              "down": null,
+              "days_remaining": null,
+              "result": null,
+              "receipt_hash": null,
+              "cost_usd": null,
+              "latency_ms": 651,
+              "rebought_from": {
+                "served_by": "6274",
+                "receipt_hash": "0x484c2f98a898ce98bcb116f6c78c9a7ea5e3640c537ac379d1681496c6363eac",
+                "problem": "the answer carried no fields"
+              },
+              "verdict": "unusable"
+            }
+          ],
+          "incidents": [
+            {
+              "type": "confirmed_failure",
+              "retailer": "TLS Expiry Canary (BadSSL)",
+              "domain": "expired.badssl.com",
+              "check": "tls",
+              "intent": "SSL_VERIFICATION_CERT",
+              "primary_provider": "6278",
+              "primary_receipt": "0xf568926bdeb09f0fbb8168f0fc956c256686427b5862d9120f65c6d8760b93aa",
+              "second_provider": "6255",
+              "second_receipt": "0xcef463ee0ab80b934662c52616bb01129a256ad528a0f54e490cd1095182a40b",
+              "detected_at": "2026-12-02T17:38:13.865527+00:00"
+            }
+          ],
+          "false_alarms": [],
+          "expiring_certs": []
+        }
+      ]
+    }
+  ]
+}

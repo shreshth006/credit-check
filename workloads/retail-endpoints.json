@@ -1,0 +1,24 @@
+{
+  "description": "Public retailer endpoints (Walmart & CVS) plus a real failing TLS test domain for service-assurance verification.",
+  "second_opinion_miners": ["6255", "5384", "6204"],
+  "endpoints": [
+    {
+      "retailer": "Walmart",
+      "domain": "www.walmart.com",
+      "url": "https://www.walmart.com",
+      "health_url": "https://www.walmart.com/robots.txt"
+    },
+    {
+      "retailer": "CVS",
+      "domain": "www.cvs.com",
+      "url": "https://www.cvs.com",
+      "health_url": "https://www.cvs.com/robots.txt"
+    },
+    {
+      "retailer": "TLS Expiry Canary (BadSSL)",
+      "domain": "expired.badssl.com",
+      "url": "https://expired.badssl.com",
+      "health_url": "https://expired.badssl.com"
+    }
+  ]
+}
