@@ -1,0 +1,55 @@
+# A NeMo Agent Toolkit tool-calling agent that checks retailer public endpoints
+# (uptime, API health, TLS certificates, and DNS) via Telegraph's ranked providers,
+# confirms failures with a second opinion, and flags certs expiring within 30 days.
+#
+# Needs NVIDIA_API_KEY (build.nvidia.com) for the NIM model and TELEGRAPH_AGENT_KEY
+# for the agent wallet (Sepolia test USDC in escrow).
+#   nat run --config_file configs/retail-assurance-agent.yml \
+#     --input "Check www.walmart.com and www.cvs.com for uptime, API health, TLS, and DNS."
+functions:
+  telegraph_ask:
+    _type: telegraph_ask
+    max_per_call_usd: 0.05
+    budget_usd: 0.50
+    receipts_path: results/nat-retail-assurance-receipts.jsonl
+    related_miners: ["6255"]
+    intents:
+      - SERVER_UPTIME_MONITOR
+      - API_HEALTH_CHECK
+      - SSL_VERIFICATION_CERT
+      - DNS_RECORD_LOOKUP
+  telegraph_second_opinion:
+    _type: telegraph_second_opinion
+    max_per_call_usd: 0.05
+    budget_usd: 0.50
+    receipts_path: results/nat-retail-assurance-receipts.jsonl
+    related_miners: ["6255"]
+    intents:
+      - SERVER_UPTIME_MONITOR
+      - API_HEALTH_CHECK
+      - SSL_VERIFICATION_CERT
+      - DNS_RECORD_LOOKUP
+  current_datetime:
+    _type: current_datetime
+
+llms:
+  nim_llm:
+    _type: nim
+    model_name: nvidia/nemotron-3.5-lightning-30b-a3b
+    temperature: 0.0
+    max_tokens: 4096
+
+workflow:
+  _type: tool_calling_agent
+  tool_names: [telegraph_ask, telegraph_second_opinion, current_datetime]
+  llm_name: nim_llm
+  verbose: true
+  system_prompt: >-
+    You are a retail service-assurance agent. For each domain requested, check uptime
+    (SERVER_UPTIME_MONITOR), API health (API_HEALTH_CHECK), TLS certificate
+    (SSL_VERIFICATION_CERT), and DNS records (DNS_RECORD_LOOKUP) through Telegraph.
+    Never act on a result whose 'usable' is false. If a primary check reports a failure,
+    call telegraph_second_opinion with a different miner_id (for example 6255 or 5384) to
+    confirm before opening an incident. Flag any TLS certificate expiring within 30 days
+    (compare against current_datetime) as a predictive reliability warning, and cite
+    provider IDs and receipt hashes for every finding.
