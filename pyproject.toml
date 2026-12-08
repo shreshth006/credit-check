@@ -3,14 +3,11 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "nat-telegraph"
+name = "credit-check"
 version = "0.1.0"
-description = "NeMo Agent Toolkit tools that buy independently ranked intelligence on Telegraph, with spend caps, receipts and evidence checks"
+description = "Decides whether a service-credit claim holds up, from the provider's own incident record, with Telegraph second opinions"
 requires-python = ">=3.11"
-dependencies = ["nvidia-nat>=1.9", "eth-account>=0.13", "httpx>=0.27"]
-
-[project.entry-points."nat.components"]
-nat_telegraph = "nat_telegraph.register"
+dependencies = ["eth-account>=0.13", "httpx>=0.27"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
